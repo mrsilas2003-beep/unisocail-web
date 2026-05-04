@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniSocial — Your Campus, Connected</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@600;700&family=Plus+Jakarta+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Colors from DESIGN.md */
+            --bg: #12121d;
+            --surface-glass: rgba(255, 255, 255, 0.05);
+            --primary-gradient: linear-gradient(135deg, #dcb8ff 0%, #ffb0d0 100%);
+            --cyber-blue: #00dddd;
+            --on-surface: #e3e0f1;
+            --outline: rgba(255, 255, 255, 0.1);
+            
+            /* Typography */
+            --font-display: 'Spline Sans', sans-serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            background: var(--bg); 
+            color: var(--on-surface); 
+            font-family: var(--font-body);
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Effect */
+        .glass {
+            background: var(--surface-glass);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid var(--outline);
+            border-radius: 1rem;
+        }
+
+        /* 3D Tactile Buttons */
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: #480081;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 999px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: var(--font-body);
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 4px 0 #8a2be2, 0 10px 20px rgba(220, 184, 255, 0.3);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 0 #8a2be2, 0 15px 25px rgba(220, 184, 255, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.95);
+            box-shadow: 0 0px 0 #8a2be2; /* Lip disappears on click */
+        }
+
+        /* Layout */
+        nav {
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            z-index: 100;
+            background: rgba(18, 18, 29, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        .hero {
+            padding: 150px 5% 100px;
+            text-align: center;
+            background: radial-gradient(circle at top right, rgba(138, 43, 226, 0.15), transparent);
+        }
+
+        h1 { font-family: var(--font-display); font-size: 3.5rem; line-height: 1.1; margin-bottom: 20px; }
+
+        .chat-container {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        /* iMessage-Style Bubbles */
+        .bubble {
+            padding: 10px 16px;
+            border-radius: 18px;
+            margin-bottom: 8px;
+            font-size: 17px;
+            max-width: 75%;
+            position: relative;
+        }
+
+        .sent {
+            background: var(--primary-gradient);
+            color: white;
+            align-self: flex-end;
+            margin-left: auto;
+            border-bottom-right-radius: 4px; /* Tail corner */
+        }
+
+        .received {
+            background: #26262E;
+            color: white;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .cyber-chip {
+            background: rgba(0, 221, 221, 0.1);
+            color: var(--cyber-blue);
+            padding: 4px 12px;
+            border-radius: 99px;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid var(--cyber-blue);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">UniSocial</div>
+        <a href="#" class="btn-primary" style="padding: 8px 20px; font-size: 14px;">Join App</a>
+    </nav>
+
+    <section class="hero">
+        <span class="cyber-chip">● 2,482 Students Online</span>
+        <h1 style="margin-top: 20px;">Your campus,<br>finally alive.</h1>
+        <p style="color: #cfc2d7; margin-bottom: 40px;">The high-energy social space for your university.</p>
+        <a href="#" class="btn-primary">Claim Your Handle</a>
+
+        <div class="chat-container glass">
+            <div class="bubble received">You coming to the CS mixer? 👀</div>
+            <div class="bubble sent">Obviously. It's going to be electric ⚡</div>
+            <div class="bubble received">The rooftop is already at capacity!</div>
+        </div>
+    </section>
+
+    <section style="padding: 50px 5%; text-align: center;">
+        <h2 style="font-family: var(--font-display); margin-bottom: 30px;">Department Forums</h2>
+        <div class="glass" style="padding: 30px; max-width: 600px; margin: 0 auto; text-align: left;">
+            <span class="cyber-chip">Computer Science</span>
+            <p style="margin-top: 15px; font-size: 18px;"><strong>Study Group:</strong> Anyone cramming for the midterms tonight in the library? I have coffee. ☕</p>
+        </div>
+    </section>
+</body>
+</html>
